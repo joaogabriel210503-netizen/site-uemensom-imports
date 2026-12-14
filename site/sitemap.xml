@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PENDENTE (passo 10, publicação): trocar SEU-DOMINIO-AQUI.exemplo pelo domínio real, aqui, no robots.txt e no llms.txt.
+     Só a home: o site é uma página só, e as seções dela são âncoras (#), que não entram em sitemap. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://SEU-DOMINIO-AQUI.exemplo/</loc>
+  </url>
+</urlset>

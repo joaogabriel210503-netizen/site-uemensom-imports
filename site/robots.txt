@@ -1,0 +1,6 @@
+# Uemenson Imports: o site inteiro é público, nenhum caminho bloqueado.
+# PENDENTE (passo 10, publicação): trocar SEU-DOMINIO-AQUI.exemplo pelo domínio real, aqui, no sitemap.xml e no llms.txt.
+User-agent: *
+Allow: /
+
+Sitemap: https://SEU-DOMINIO-AQUI.exemplo/sitemap.xml

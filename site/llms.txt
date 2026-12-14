@@ -1,0 +1,16 @@
+# Uemenson Imports
+
+> Loja de importados em Itatim-BA, com loja física: celulares (iPhone e linha Apple), perfumes importados, moda masculina e feminina e calçados, tudo num lugar só. O pedido é fechado só pelo WhatsApp, (75) 98192-7544, onde também se combinam pagamento, parcelamento, garantia, troca e horário de atendimento; o Instagram @uemensonimportsitatim é só vitrine. Entrega pra todo o Brasil. Endereço exato da loja em breve; a localização é passada pelo WhatsApp.
+
+## Seções do site (página única)
+
+- [Início](https://SEU-DOMINIO-AQUI.exemplo/#topo): as cinco categorias (Celulares, Perfumes, Masculino, Feminino, Calçados), cada uma com um botão de WhatsApp
+- [Vitrine](https://SEU-DOMINIO-AQUI.exemplo/#vitrine-titulo): produtos em destaque de cada categoria, com um botão pra pedir cada um no WhatsApp
+- [Nova loja em Itatim](https://SEU-DOMINIO-AQUI.exemplo/#loja-titulo): vídeos da inauguração da loja nova
+- [Perguntas frequentes](https://SEU-DOMINIO-AQUI.exemplo/#faq-titulo): loja física, horário, pagamento e troca, como comprar e entrega
+- [Como chegar](https://SEU-DOMINIO-AQUI.exemplo/#como-chegar): mapa de Itatim-BA e pedido da localização exata pelo WhatsApp
+
+## Contato
+
+- [WhatsApp (75) 98192-7544](https://wa.me/5575981927544?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20tenho%20interesse%20nos%20produtos%20da%20Uemenson%20Imports): único canal pra tirar dúvida e fechar pedido
+- [Instagram @uemensonimportsitatim](https://www.instagram.com/uemensonimportsitatim/): mais produtos e fotos da loja; não fecha pedido
