@@ -5,7 +5,8 @@
    - Celular pela regra do Design System, até 820px ou tela em pé (as mesmas condições dos @media de site.css).
    - Links do WhatsApp já prontos (gerados com python3 + urllib.parse), em vez de montados na hora.
    - Mapa do Google carregado só quando a seção Como chegar chega perto da tela.
-   - Os botões do WhatsApp que mudam com o slide e com o produto levam a campanha da URL (utm_*), pelo utm.js, carregado antes. */
+   - Os botões do WhatsApp que mudam com o slide e com o produto levam a campanha da URL (utm_*), pelo utm.js, carregado antes.
+   Depois do canvas, a pedido do cliente (2026-12-14): as lâmpadas das seções nas cores da marca seguem o ponteiro (mouse ou dedo). */
 (() => {
   'use strict';
 
@@ -155,6 +156,11 @@
     return Math.max(-1, Math.min(1, (x - centro) / Math.max(x < centro ? centro - esquerda : direita - centro, 1)));
   }
 
+  // Onde o ponteiro está numa seção, num eixo: de −1 (no começo) a 1 (no fim), 0 no meio; fora dela, preso nas pontas.
+  function rumo(p, inicio, tamanho) {
+    return Math.max(-1, Math.min(1, (2 * (p - inicio)) / tamanho - 1));
+  }
+
   // "Perto" de uma foto viva: o ponto (x, y) num dos retângulos [x0, y0, x1, y1], em fração da caixa r, ou a até `folga` px dele.
   function naZona(x, y, r, zonas, folga) {
     return zonas.some(([x0, y0, x1, y1]) => x > r.left + x0 * r.width - folga && x < r.left + x1 * r.width + folga && y > r.top + y0 * r.height - folga && y < r.top + y1 * r.height + folga);
@@ -172,6 +178,7 @@
   console.assert(inclinacao(0, 300, 0, 1300) === -1 && inclinacao(800, 300, 0, 1300) === 0.5 && inclinacao(300, 300, 0, 1300) === 0, 'inclinação da foto do Uemenson');
   const caixaTeste = { left: 0, top: 0, width: 100, height: 50 };
   console.assert(naZona(50, 10, caixaTeste, FOTOS_VIVAS[1].zonas, 0) && !naZona(20, 10, caixaTeste, FOTOS_VIVAS[1].zonas, 2) && naZona(-1, 0, caixaTeste, FOTOS_VIVAS[0].zonas, 25), 'zona do perto das fotos vivas');
+  console.assert(rumo(0, 0, 100) === -1 && rumo(50, 0, 100) === 0 && rumo(75, 0, 100) === 0.5 && rumo(400, 0, 100) === 1 && rumo(-30, 0, 100) === -1, 'rumo do ponteiro nas luzes');
 
   const gsap = window.gsap;
   // Campanha da URL (utm_*) nos links trocados aqui; sem o utm.js, o link segue sem UTM.
@@ -611,6 +618,45 @@
     carregarMapa();
   }
 
+  // ---------- Lâmpadas das seções nas cores da marca ----------
+
+  // Cada .ue-luz vai até LUZ_X px na horizontal e LUZ_Y na vertical na direção do ponteiro, pelo rumo dele na seção, vezes a profundidade dela no CSS (--prof; --prof-x só na horizontal), deslizando; sem ponteiro, volta pro lugar. O respiro é do CSS e não para. Devolve a limpeza pro matchMedia.
+  // No toque, o navegador corta os pointer events quando assume a rolagem (pointercancel): o touchmove segue o dedo durante ela. Tudo passivo, pra não segurar a rolagem.
+  const LUZ_X = 18, LUZ_Y = 10;
+  function animarLuzes() {
+    const limpezas = Array.from(document.querySelectorAll('.ue-bloco--marca')).map((secao) => {
+      const luzes = Array.from(secao.querySelectorAll('.ue-luz')).map((el) => {
+        const estilo = getComputedStyle(el);
+        const prof = parseFloat(estilo.getPropertyValue('--prof')) || 1;
+        return {
+          el,
+          dx: LUZ_X * prof * (parseFloat(estilo.getPropertyValue('--prof-x')) || 1),
+          dy: LUZ_Y * prof,
+          irX: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' }),
+          irY: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' })
+        };
+      });
+      const mirar = (x, y) => {
+        const r = secao.getBoundingClientRect();
+        const nx = rumo(x, r.left, r.width), ny = rumo(y, r.top, r.height);
+        luzes.forEach((luz) => { luz.irX(luz.dx * nx); luz.irY(luz.dy * ny); });
+      };
+      const soltar = () => luzes.forEach((luz) => { luz.irX(0); luz.irY(0); });
+      const ouvintes = [
+        ['pointerdown', (evento) => mirar(evento.clientX, evento.clientY)],
+        ['pointermove', (evento) => mirar(evento.clientX, evento.clientY)],
+        ['touchmove', (evento) => mirar(evento.touches[0].clientX, evento.touches[0].clientY)],
+        ['pointerleave', soltar], ['touchend', soltar], ['touchcancel', soltar]
+      ];
+      ouvintes.forEach(([tipo, ouvir]) => secao.addEventListener(tipo, ouvir, { passive: true }));
+      return () => {
+        ouvintes.forEach(([tipo, ouvir]) => secao.removeEventListener(tipo, ouvir));
+        luzes.forEach((luz) => { luz.el.style.transform = ''; });
+      };
+    });
+    return () => limpezas.forEach((limpar) => limpar());
+  }
+
   // ---------- Começo ----------
 
   aplicarCores(0);
@@ -643,8 +689,9 @@
     palco.classList.add('is-pronto');
     flutuar();
     const pararFotos = animarFotos();
+    const pararLuzes = animarLuzes();
     let valendo = true;
     fontes.then(() => { if (valendo) ctx.add(() => abrir(ui, camadas)); });
-    return () => { valendo = false; abrindo = false; pararFotos(); };
+    return () => { valendo = false; abrindo = false; pararFotos(); pararLuzes(); };
   });
 })();

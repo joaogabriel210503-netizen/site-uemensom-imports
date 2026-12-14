@@ -6,7 +6,7 @@
    3. As regras do slide da marca vêm do bundle.css (no canvas ficavam no <style> do artboard).
    Corrigido além do Design System, na vitrine do celular (layout que o quadro do canvas não mostra): o nome da cor cobria a descrição e, em 360px, as setas saíam da tela; ver os comentários no bloco do celular. E no menu do celular, onde a barra de rolagem das abas fica à vista (no Design System, escondida).
    Mantido do canvas: peças e sombras posicionadas no HTML, flutuação e trocas pelo GSAP no script, nenhuma foto de produto com filtro (pedido do usuário).
-   Mudado depois do canvas, a pedido do cliente (2026-12-14): o nome gigante da vitrine na frente do produto, como a palavra do hero; e as seções de conteúdo (de Nova loja a Como chegar) nas cores da marca, no fundo do slide da marca (.ue-bloco--marca), em vez de uma cor de categoria cada. */
+   Mudado depois do canvas, a pedido do cliente (2026-12-14): o nome gigante da vitrine na frente do produto, como a palavra do hero; e as seções de conteúdo (de Nova loja a Como chegar) nas cores da marca, no fundo do slide da marca (.ue-bloco--marca), em vez de uma cor de categoria cada; depois, cada uma com o seu desenho de fundo e de lâmpadas, e as lâmpadas seguindo o ponteiro (mouse ou dedo). */
 
 /* Poppins guardada no próprio site (subconjunto latin do Google Fonts, com todos os acentos do português), pesos 400 a 900.
    O 900 (Black) é o do nome gigante e da categoria da vitrine.
@@ -36,7 +36,7 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
 :where(a, button, summary):focus-visible { outline: 2px solid var(--cor-tinta); outline-offset: 3px; }
 .ue-oculto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Seção chapada na cor do data-cat (a 404, em preto) ou, com .ue-bloco--marca (as de conteúdo, abaixo da vitrine), no fundo do slide da marca: o degradê embaixo e as lâmpadas no ::before e no ::after, atrás do conteúdo (z-index -1 dentro do isolation). */
+/* Seção chapada na cor do data-cat (a 404, em preto) ou, com .ue-bloco--marca (as de conteúdo, abaixo da vitrine), nas cores do slide da marca, com as lâmpadas atrás do conteúdo (z-index -1 dentro do isolation); o desenho de cada uma vem depois do Palco. */
 .ue-bloco { padding: var(--space-6) var(--space-5); background: var(--cor); color: var(--cor-tinta); }
 .ue-bloco--marca { position: relative; isolation: isolate; }
 .ue-miolo { box-sizing: border-box; max-width: 1340px; margin: 0 auto; }
@@ -108,11 +108,11 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
 .ue-marca { position: absolute; left: 50%; top: calc(403.5 * var(--u)); width: min(calc(1430 * var(--u)), 100vw); height: auto; aspect-ratio: 2.4; object-fit: cover; object-position: 50% 39%; translate: -50% -50%; transform-origin: 50% 59.5%; }
 /* Foto do Uemenson na variante marca: em pé no primeiro E do letreiro, à esquerda do monograma, sem tocar na tinta da logo (fica atrás dela). --k é a escala da logo (a mesma conta do width do .ue-marca), pra foto encolher junto quando a logo bate na largura da tela. Nítida como o produto (sem filtro) e sem a flutuação das peças: o movimento dela é do script, num transform na própria foto, com a origem nos pés pra não descolar do E. */
 .ue-mascote { --k: min(var(--u), 100vw / 1430); position: absolute; left: calc(50% - 501 * var(--k)); top: calc(403.5 * var(--u) - 301.5 * var(--k)); width: calc(194 * var(--k)); height: calc(360 * var(--k)); object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; }
-/* Fundo da variante marca: degradê de grafite, atrás da logo, a preto nas bordas, e 14 lâmpadas do letreiro espalhadas em volta da logo e da foto, nunca em cima delas (posição em % do slide, raio em --u). Cada lâmpada tem o centro no amarelo da lâmpada e o halo no dourado da letra, as duas cores tiradas da logo. O mesmo fundo vai nas seções nas cores da marca (.ue-bloco--marca), com menos lâmpadas (logo abaixo). */
+/* Fundo da variante marca: degradê de grafite, atrás da logo, a preto nas bordas, e 14 lâmpadas do letreiro espalhadas em volta da logo e da foto, nunca em cima delas (posição em % do slide, raio em --u). Cada lâmpada tem o centro no amarelo da lâmpada e o halo no dourado da letra, as duas cores tiradas da logo. As seções nas cores da marca (.ue-bloco--marca) usam as mesmas cores e lâmpadas, cada uma no seu desenho (logo abaixo). */
 /* shortcut: --lampada e --letreiro são hex aqui, não tokens (como no Design System); virar token quando o tokens.css do DS for regenerado. */
 .ue-slide[data-cat="marca"], .ue-bloco--marca { --lampada: #ffe100; --letreiro: #ffc300; --luz: var(--lampada), color-mix(in srgb, var(--letreiro) 55%, transparent) 30%, color-mix(in srgb, var(--letreiro) 15%, transparent) 62%, transparent; background: radial-gradient(ellipse 60% 62% at 50% 45%, var(--grafite), var(--preto)); }
 /* Dois grupos atrás das camadas (z-index -1 dentro do slide): 8 lâmpadas menores e acesas no ::before, 6 maiores com metade do brilho (como desfocadas) no ::after. Respiram no vaivém das peças, o brilho caindo à metade, com tempos diferentes e começando em fases opostas. */
-.ue-slide[data-cat="marca"]::before, .ue-slide[data-cat="marca"]::after, .ue-bloco--marca::before, .ue-bloco--marca::after { content: ""; position: absolute; inset: 0; z-index: -1; --apagada: 0.5; animation: ue-respirar var(--dur-flutuar-min) var(--ease-flutuar) infinite alternate; }
+.ue-slide[data-cat="marca"]::before, .ue-slide[data-cat="marca"]::after { content: ""; position: absolute; inset: 0; z-index: -1; --apagada: 0.5; animation: ue-respirar var(--dur-flutuar-min) var(--ease-flutuar) infinite alternate; }
 .ue-slide[data-cat="marca"]::before { background:
   radial-gradient(circle calc(22 * var(--u)) at 7.6% 16.7%, var(--luz)),
   radial-gradient(circle calc(18 * var(--u)) at 34.7% 26.2%, var(--luz)),
@@ -122,7 +122,7 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
   radial-gradient(circle calc(20 * var(--u)) at 10.4% 84.4%, var(--luz)),
   radial-gradient(circle calc(18 * var(--u)) at 42.4% 82.4%, var(--luz)),
   radial-gradient(circle calc(22 * var(--u)) at 75.7% 85.6%, var(--luz)); }
-.ue-slide[data-cat="marca"]::after, .ue-bloco--marca::after { opacity: 0.5; --apagada: 0.25; animation-duration: var(--dur-flutuar-max); animation-direction: alternate-reverse; }
+.ue-slide[data-cat="marca"]::after { opacity: 0.5; --apagada: 0.25; animation-duration: var(--dur-flutuar-max); animation-direction: alternate-reverse; }
 .ue-slide[data-cat="marca"]::after { background:
   radial-gradient(circle calc(54 * var(--u)) at 4.4% 40%, var(--luz)),
   radial-gradient(circle calc(64 * var(--u)) at 81.9% 24.7%, var(--luz)),
@@ -131,31 +131,49 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
   radial-gradient(circle calc(44 * var(--u)) at 59.7% 76.7%, var(--luz)),
   radial-gradient(circle calc(56 * var(--u)) at 92.4% 77.8%, var(--luz)); }
 @keyframes ue-respirar { to { opacity: var(--apagada); } }
-/* Nas seções nas cores da marca, a versão leve: 3 lâmpadas acesas e 2 desfocadas. As acesas no meio da folga de cima e de baixo da seção (--meio, metade do padding), as desfocadas cortadas na beira da tela: nenhuma atrás do texto (letra branca em cima do miolo da lâmpada fica com 1,3:1).
-   Posição vertical em px a partir da borda, pra valer em seção de qualquer altura, e raio sempre menor que a distância até a borda de cima ou de baixo (senão a luz sai cortada reta na divisa com a vizinha). Prova social e FAQ espelhadas, pra duas vizinhas não repetirem o desenho. */
-.ue-bloco--marca { --meio: calc(var(--space-6) / 2); }
-.ue-bloco--marca::before { background:
-  radial-gradient(circle 18px at 13% calc(var(--meio) - 4px), var(--luz)),
-  radial-gradient(circle 16px at 61% calc(var(--meio) + 3px), var(--luz)),
-  radial-gradient(circle 18px at 84% calc(100% - var(--meio)), var(--luz)); }
-.ue-bloco--marca::after { background:
-  radial-gradient(circle 76px at 0% 62%, var(--luz)),
-  radial-gradient(circle 68px at 100% 30%, var(--luz)); }
-.ue-prova::before, .ue-prova::after, .ue-faq::before, .ue-faq::after { scale: -1 1; }
+/* Seções nas cores da marca: as cores e as lâmpadas do slide da marca, mas cada seção com o seu desenho (pedido do cliente, 2026-12-14: as seis pareciam uma só).
+   Cada lâmpada é um <span class="ue-luz"> num .ue-luzes atrás do conteúdo, com a posição (--x, --y) e o raio (--r; --ry, se for oval) no style do HTML, como as peças do hero, ou aqui, quando muda no celular. O script anda com ela até 18 px na horizontal e 10 na vertical na direção do ponteiro (mouse ou dedo), vezes a profundidade (--prof; --prof-x só na horizontal), num transform: o degradê dela não é redesenhado. O respiro é do CSS e segue com ou sem ponteiro.
+   Nenhuma com o miolo atrás de texto (letra branca em cima do miolo da lâmpada fica com 1,3:1). As das faixas de cima e de baixo ficam no meio do padding (--meio) e com raio de no máximo 0,55 dele, pra caberem os 10 px do passeio antes da borda (senão a luz sai cortada reta na divisa com a vizinha); as grandes só encostam na borda já sumindo. */
+.ue-bloco--marca { --meio: calc(var(--space-6) / 2); --borda: var(--space-5); }
+.ue-luzes { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ue-luz { --apagada: 0.5; position: absolute; left: var(--x); top: var(--y); width: calc(2 * var(--r)); height: calc(2 * var(--ry, var(--r))); margin: calc(-1 * var(--ry, var(--r))) 0 0 calc(-1 * var(--r)); background: radial-gradient(closest-side, var(--luz)); animation: ue-respirar var(--dur-flutuar-min) var(--ease-flutuar) var(--fase, 0s) infinite alternate; }
+/* Desfocada: maior, com metade do brilho, mais longe (anda a metade) e respirando fora do compasso das acesas. */
+.ue-luz--longe { --apagada: 0.25; --prof: 0.5; opacity: 0.5; animation-duration: var(--dur-flutuar-max); animation-direction: alternate-reverse; }
+/* Brilho: luz grande e mansa, sem miolo aceso, só o dourado do letreiro sumindo devagar. */
+.ue-luz--brilho { --luz: color-mix(in srgb, var(--letreiro) 42%, transparent), color-mix(in srgb, var(--letreiro) 18%, transparent) 40%, color-mix(in srgb, var(--letreiro) 5%, transparent) 72%, transparent; --apagada: 0.6; --prof: 0.8; animation-duration: var(--dur-flutuar-max); }
+
+/* Nova loja: os dois vídeos já enchem a seção. Preto liso e só três brilhos grandes, nos cantos, longe dos vídeos. */
+.ue-loja { background: var(--preto); }
+
+/* Prova social, a energia dos seguidores: degradê na diagonal (as outras são radiais ou lisas) e estrelinhas, pequenas e muitas, mais juntas no alto, onde começa o "Mais de 6 mil", cada uma piscando no seu tempo; as que piscam mais rápido estão mais perto e andam mais.
+   As do vão à direita do texto contam a partir do fim dele (--fim-texto, a borda do miolo mais os 1100 px do .titulo): onde a tela não tem esse vão, caem fora da seção e não aparecem. */
+.ue-prova { --fim-texto: calc(max(var(--borda), (100% - 1340px) / 2) + 1100px); background: linear-gradient(135deg, var(--grafite), var(--preto) 70%); }
+.ue-luz--estrela { --luz: var(--lampada), color-mix(in srgb, var(--lampada) 70%, transparent) 24%, color-mix(in srgb, var(--letreiro) 22%, transparent) 55%, transparent; --apagada: 0.15; --prof: 0.8; animation-duration: 1.9s; }
+.ue-luz--estrela:nth-child(3n) { --prof: 0.55; animation-duration: 2.7s; }
+.ue-luz--estrela:nth-child(3n + 1) { --prof: 1; animation-duration: 1.3s; }
+.ue-luz--estrela:nth-child(2n) { --fase: -0.8s; }
+.ue-luz--estrela:nth-child(5n) { --fase: -1.9s; }
+
+/* Por que existimos, a mais calma: degradê fora do centro, atrás do título, e um brilho só, oval, atrás do parágrafo (no celular, embaixo do título). */
+.ue-porque { background: radial-gradient(ellipse 50% 90% at 20% 50%, var(--grafite), var(--preto)); }
+.ue-porque .ue-luz--brilho { --x: 59%; --y: 50%; --r: 420px; --ry: 100px; --prof: 0.5; --apagada: 0.35; opacity: 0.6; }
+
+/* Perguntas frequentes: grafite liso e as lâmpadas numa coluna só, no meio da margem da esquerda, acendendo uma depois da outra, de cima pra baixo, como num letreiro (--fase no HTML). Andam quase só na vertical (--prof-x), pra não entrarem no texto. */
+.ue-faq { --prof-x: 0.3; background: var(--grafite); }
+.ue-faq .ue-luz { --x: calc(max(var(--borda), (100% - 1340px) / 2) / 2); --r: clamp(10px, 1vw, 14px); --apagada: 0.25; }
+
+/* Chamada final, a mais viva: o botão do WhatsApp aceso como um letreiro, com um brilho no dourado do letreiro em volta, pulsando, e uma fila de lâmpadas em cima e outra embaixo dele, piscando alternadas, também no dourado (nas outras, o miolo é o amarelo da lâmpada).
+   As lâmpadas ficam dentro do botão (posição em % dele) pra acompanharem o lugar dele em qualquer largura, por fora da pílula (nada pinta em cima do fundo dela). O brilho é sombra (só pinta fora da pílula) e cabe nos 50 px de folga embaixo do botão no celular, sem passar pra Como chegar. */
+.ue-final { --luz: var(--letreiro), color-mix(in srgb, var(--letreiro) 60%, transparent) 30%, color-mix(in srgb, var(--letreiro) 18%, transparent) 62%, transparent; }
+.ue-final .ue-btn { position: relative; }
+.ue-final .ue-btn::after { content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; box-shadow: 0 0 14px 2px color-mix(in srgb, var(--letreiro) 85%, transparent), 0 0 40px 10px color-mix(in srgb, var(--letreiro) 40%, transparent), 0 0 90px 28px color-mix(in srgb, var(--letreiro) 18%, transparent); pointer-events: none; --apagada: 0.55; animation: ue-respirar 1.4s var(--ease-flutuar) infinite alternate; }
+.ue-final .ue-luzes { inset: -24px -12px; margin: 0; overflow: visible; }
+.ue-final .ue-luz { --r: 9px; --prof: 0.6; animation-duration: 0.9s; }
+.ue-final .ue-luz:nth-child(even) { animation-direction: alternate-reverse; }
+
 /* Como chegar, a que o cliente quis mais destacada ("amarelo mais vivo, mais perto, mais efeito, não liso"): 6 acesas e 4 desfocadas, maiores, com o halo no amarelo da lâmpada (nas outras, no dourado do letreiro) e mais forte, as desfocadas mais acesas e um brilho quente parado no meio, por cima do degradê (8% do dourado: o texto branco segue acima de 12:1). */
 .ue-chegar { --luz: var(--lampada), color-mix(in srgb, var(--lampada) 70%, transparent) 32%, color-mix(in srgb, var(--letreiro) 30%, transparent) 64%, transparent; background: radial-gradient(ellipse 45% 55% at 50% 50%, color-mix(in srgb, var(--letreiro) 8%, transparent), transparent), radial-gradient(ellipse 60% 62% at 50% 45%, var(--grafite), var(--preto)); }
-.ue-chegar::before { background:
-  radial-gradient(circle 22px at 9% var(--meio), var(--luz)),
-  radial-gradient(circle 24px at 41% var(--meio), var(--luz)),
-  radial-gradient(circle 20px at 73% var(--meio), var(--luz)),
-  radial-gradient(circle 20px at 24% calc(100% - var(--meio)), var(--luz)),
-  radial-gradient(circle 24px at 57% calc(100% - var(--meio)), var(--luz)),
-  radial-gradient(circle 22px at 92% calc(100% - var(--meio)), var(--luz)); }
-.ue-chegar::after { opacity: 0.75; --apagada: 0.35; background:
-  radial-gradient(circle 64px at 0% 28%, var(--luz)),
-  radial-gradient(circle 56px at 0% 74%, var(--luz)),
-  radial-gradient(circle 70px at 100% 22%, var(--luz)),
-  radial-gradient(circle 60px at 100% 66%, var(--luz)); }
+.ue-chegar .ue-luz--longe { opacity: 0.75; --apagada: 0.35; }
 
 .ue-palco__base { position: absolute; z-index: 10; left: 0; right: 0; bottom: calc(36 * var(--n)); display: flex; justify-content: center; pointer-events: none; }
 .ue-palco__cta { pointer-events: auto; min-height: max(48px, calc(56 * var(--n))); padding: 0 calc(28 * var(--n)); font-size: max(15px, calc(21 * var(--n))); }
@@ -314,10 +332,12 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
   .ue-loja .ue-miolo, .ue-duas, .ue-chegar .ue-miolo { grid-template-columns: minmax(0, 1fr); }
   .ue-loja__videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ue-chegar__mapa { min-height: 240px; }
+  .ue-porque .ue-luz--brilho { --x: 50%; --y: 62%; --r: min(420px, 70vw); }
 }
 @media (max-width: 720px) {
   .ue-bloco { padding: var(--space-5) var(--space-3); }
-  .ue-bloco--marca { --meio: calc(var(--space-5) / 2); }
+  .ue-bloco--marca { --meio: calc(var(--space-5) / 2); --borda: var(--space-3); }
+  .ue-final .ue-btn::after { box-shadow: 0 0 14px 2px color-mix(in srgb, var(--letreiro) 85%, transparent), 0 0 34px 8px color-mix(in srgb, var(--letreiro) 40%, transparent); }
   /* "Falar agora no WhatsApp" e "Ver Itatim no Google Maps" passam de 346px em caixa alta espaçada: no celular o rótulo quebra em duas linhas. */
   .ue-bloco .ue-btn { max-width: 100%; padding-block: var(--space-1); white-space: normal; text-align: center; line-height: 1.25; }
   .ue-rodape { padding: var(--space-5) var(--space-3) var(--space-3); }
@@ -325,5 +345,5 @@ body { margin: 0; background: var(--preto); color: var(--branco); font-family: v
 
 @media (prefers-reduced-motion: reduce) {
   .ue-troca-cor, .ue-palco, .ue-indicador, .ue-trilho__faixa, .ue-miniatura, .ue-miniatura__disco, .ue-capsula, .ue-btn, .ue-seta, .ue-faq__icone { transition: none; }
-  .ue-slide[data-cat="marca"]::before, .ue-slide[data-cat="marca"]::after, .ue-bloco--marca::before, .ue-bloco--marca::after { animation: none; }
+  .ue-slide[data-cat="marca"]::before, .ue-slide[data-cat="marca"]::after, .ue-luz, .ue-final .ue-btn::after { animation: none; }
 }
