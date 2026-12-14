@@ -4,11 +4,11 @@
 
 ## Seções do site (página única)
 
-- [Início](https://SEU-DOMINIO-AQUI.exemplo/#topo): as cinco categorias (Celulares, Perfumes, Masculino, Feminino, Calçados), cada uma com um botão de WhatsApp
-- [Vitrine](https://SEU-DOMINIO-AQUI.exemplo/#vitrine-titulo): produtos em destaque de cada categoria, com um botão pra pedir cada um no WhatsApp
-- [Nova loja em Itatim](https://SEU-DOMINIO-AQUI.exemplo/#loja-titulo): vídeos da inauguração da loja nova
-- [Perguntas frequentes](https://SEU-DOMINIO-AQUI.exemplo/#faq-titulo): loja física, horário, pagamento e troca, como comprar e entrega
-- [Como chegar](https://SEU-DOMINIO-AQUI.exemplo/#como-chegar): mapa de Itatim-BA e pedido da localização exata pelo WhatsApp
+- [Início](https://site-uemensom-imports.joaogabriel210503.workers.dev/#topo): as cinco categorias (Celulares, Perfumes, Masculino, Feminino, Calçados), cada uma com um botão de WhatsApp
+- [Vitrine](https://site-uemensom-imports.joaogabriel210503.workers.dev/#vitrine-titulo): produtos em destaque de cada categoria, com um botão pra pedir cada um no WhatsApp
+- [Nova loja em Itatim](https://site-uemensom-imports.joaogabriel210503.workers.dev/#loja-titulo): vídeos da inauguração da loja nova
+- [Perguntas frequentes](https://site-uemensom-imports.joaogabriel210503.workers.dev/#faq-titulo): loja física, horário, pagamento e troca, como comprar e entrega
+- [Como chegar](https://site-uemensom-imports.joaogabriel210503.workers.dev/#como-chegar): mapa de Itatim-BA e pedido da localização exata pelo WhatsApp
 
 ## Contato
 
