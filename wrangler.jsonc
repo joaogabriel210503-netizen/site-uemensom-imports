@@ -1,5 +1,10 @@
 {
   "name": "site-uemensom-imports",
   "compatibility_date": "2026-12-14",
-  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "uemensonimports.com.br", "custom_domain": true },
+    { "pattern": "www.uemensonimports.com.br", "custom_domain": true }
+  ]
 }
